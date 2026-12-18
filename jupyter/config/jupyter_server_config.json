@@ -1,14 +1,21 @@
 {
   "ServerApp": {
+    "ip": "127.0.0.1",
+    "allow_remote_access": false,
     "port": 8899,
     "port_retries": 0,
     "open_browser": false,
     "terminals_enabled": false
   },
   "KernelSpecManager": {
-    "allowed_kernelspecs": ["ibex"]
+    "allowed_kernelspecs": [
+      "ibex"
+    ]
   },
   "MultiKernelManager": {
     "default_kernel_name": "ibex"
+  },
+  "KernelManager": {
+    "ip": "127.0.0.1"
   }
 }

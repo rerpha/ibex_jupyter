@@ -14,6 +14,10 @@ def main() -> None:
         log.parent.mkdir(parents=True, exist_ok=True)
         sys.stdout = sys.stderr = open(log, "a", buffering=1, encoding="utf-8")
 
+    # Only ever reachable from this machine. On the command line because that overrides any config file,
+    # including one in the user's ~/.jupyter.
+    sys.argv[1:1] = ["--ServerApp.ip=127.0.0.1", "--ServerApp.allow_remote_access=False", "--KernelManager.ip=127.0.0.1"]
+
     from jupyterlab.labapp import main as lab_main
 
     sys.exit(lab_main())

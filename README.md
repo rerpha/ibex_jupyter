@@ -4,7 +4,9 @@ The Jupyter server behind the IBEX GUI's scripting perspective, as a uv project.
 the IBEX GUI's script generator also uses this env's Python, and the GUI contains no Python of its own.
 
 `uv sync` installs genie_python, ibex_bluesky_core and JupyterLab, plus all of the Jupyter config:
-- `jupyter/config/jupyter_server_config.json`: port 8899 (the GUI's default), no terminals, and the `ibex` kernel as the only kernel
+- `jupyter/config/jupyter_server_config.json`: port 8899 (the GUI's default) on localhost only, no terminals, and the `ibex` kernel as the only kernel.
+  Jupyter's token authentication stays on; the GUI reads the token from the server's runtime file. `launch_jupyter` also forces
+  localhost-only on the command line, which overrides any other config.
 - `jupyter/config/labconfig/page_config.json`: turns off the JupyterLab features that open new browser windows
 - `jupyter/data/kernels/ibex`: the kernel. It sets the channel access environment the PyDev console used to get from the GUI, then runs
   `src/ibex_jupyter/startup.py`. Plots are interactive (ipympl) and update while a scan is running.
