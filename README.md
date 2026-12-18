@@ -4,12 +4,22 @@ The Jupyter server behind the IBEX GUI's scripting perspective, as a uv project.
 the IBEX GUI's script generator also uses this env's Python, and the GUI contains no Python of its own.
 
 `uv sync` installs genie_python, ibex_bluesky_core and JupyterLab, plus all of the Jupyter config:
-- `jupyter/config/jupyter_server_config.json`: port 8899 (the GUI's default) on localhost only, no terminals, and the `ibex` kernel as the only kernel.
-  Jupyter's token authentication stays on; the GUI reads the token from the server's runtime file. `launch_jupyter` also forces
-  localhost-only on the command line, which overrides any other config.
+- `jupyter/config/jupyter_server_config.json`: port 8899 on localhost only, no terminals, and the `ibex` kernel as the only kernel
 - `jupyter/config/labconfig/page_config.json`: turns off the JupyterLab features that open new browser windows
 - `jupyter/data/kernels/ibex`: the kernel. It sets the channel access environment the PyDev console used to get from the GUI, then runs
   `src/ibex_jupyter/startup.py`. Plots are interactive (ipympl) and update while a scan is running.
+
+## How the IBEX GUI finds the server
+
+`src/ibex_jupyter/launch.py` starts the server and writes `%LOCALAPPDATA%\IBEX\scripting_server.json`:
+
+```json
+{"url": "http://127.0.0.1:8899/lab?token=..."}
+```
+
+That file is the whole contract with the GUI, which just shows the URL and knows nothing about Jupyter. The
+token is new each time the server starts, and the file is only readable by the user. The launcher also forces
+the port and localhost-only on the command line, which overrides any other config.
 
 ## Developer machines
 
@@ -19,12 +29,12 @@ With [uv installed](https://isiscomputinggroup.github.io/ibex_developers_manual/
 git clone https://github.com/rerpha/ibex_jupyter C:\Instrument\Apps\jupyter
 cd C:\Instrument\Apps\jupyter
 uv sync
-uv run jupyter lab
+uv run python -m ibex_jupyter.launch
 ```
 
-The GUI expects the env at `C:\Instrument\Apps\jupyter\.venv`, so the scripting perspective (when connected
-to `localhost`) and the script generator both work with no setup. To use JupyterLab in a browser instead,
-open the `http://127.0.0.1:8899/lab?token=...` URL that it prints.
+The GUI then shows the server in the scripting perspective (when connected to `localhost`). The script
+generator uses the env at `C:\Instrument\Apps\jupyter\.venv`, so it works with no setup too. To use
+JupyterLab in a browser instead, open the URL in the connection file (or the one the server prints).
 
 To work on genie_python or ibex_bluesky_core, run `uv pip install -e <path to checkout>`; the next `uv sync`
 undoes it.
