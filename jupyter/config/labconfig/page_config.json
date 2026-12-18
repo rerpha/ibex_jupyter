@@ -1,0 +1,7 @@
+{
+  "disabledExtensions": {
+    "@jupyter-notebook/lab-extension": true,
+    "@jupyterlab/docmanager-extension:open-browser-tab": true,
+    "@jupyterlab/apputils-extension:announcements": true
+  }
+}

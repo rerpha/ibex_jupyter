@@ -1,0 +1,14 @@
+{
+  "ServerApp": {
+    "port": 8899,
+    "port_retries": 0,
+    "open_browser": false,
+    "terminals_enabled": false
+  },
+  "KernelSpecManager": {
+    "allowed_kernelspecs": ["ibex"]
+  },
+  "MultiKernelManager": {
+    "default_kernel_name": "ibex"
+  }
+}

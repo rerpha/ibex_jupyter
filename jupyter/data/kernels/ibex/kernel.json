@@ -1,0 +1,6 @@
+{
+  "argv": ["python", "-m", "ibex_jupyter.kernel", "-f", "{connection_file}"],
+  "display_name": "IBEX (genie_python)",
+  "language": "python",
+  "metadata": {"debugger": true}
+}

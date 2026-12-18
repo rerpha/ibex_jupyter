@@ -1,0 +1,44 @@
+[project]
+name = "ibex-jupyter"
+version = "0.1.0"
+description = "Jupyter server for the IBEX GUI scripting perspective"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "genie_python[plot]",
+    "ibex_bluesky_core",
+    "ipython<9.0.0",
+    "ipykernel",
+    "jupyterlab>=4.2",
+    "ipympl",  # interactive plots which update while a scan runs
+    # Channel access on Windows
+    "CaChannel",
+    "epicscorelibs",
+    # Script generator
+    "py4j",
+    "gitpython",
+    "jinja2",
+]
+
+[project.gui-scripts]
+launch_jupyter = "ibex_jupyter.launch:main"
+
+# Per-instrument dependencies, see README.md
+[dependency-groups]
+# inst-larmor = ["some-package"]
+
+[tool.uv]
+# Rebuild (and reinstall the Jupyter config) when any of these change, not just pyproject.toml
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**" }, { file = "jupyter/**" }]
+
+[tool.uv.sources]
+CaChannel = { git = "https://github.com/ISISComputingGroup/CaChannel.git" }
+epicscorelibs = { url = "https://github.com/ISISComputingGroup/epicscorelibs/releases/download/epicscorelibs-7.0.7.99.1.2-isis/epicscorelibs-7.0.7.99.1.2-cp313-cp313-win_amd64.whl", marker = "sys_platform == 'win32'" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Jupyter config and the "ibex" kernelspec, installed into <venv>/etc/jupyter and <venv>/share/jupyter
+[tool.hatch.build.targets.wheel.shared-data]
+"jupyter/config" = "etc/jupyter"
+"jupyter/data" = "share/jupyter"
