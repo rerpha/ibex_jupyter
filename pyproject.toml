@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Jupyter server for the IBEX GUI scripting perspective"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "genie_python[plot]",
+    "genie_python",
     "ibex_bluesky_core",
     "ipython<9.0.0",
     "ipykernel",

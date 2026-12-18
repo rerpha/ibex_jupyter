@@ -570,13 +570,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/27/d0/e041ca8f1e5e7430a1559da299a287e5f3b6a9dfd68bc773ff0f81742a4c/genie_python-26.8.1-py3-none-any.whl", hash = "sha256:771d7e696a149d1d1ce1309594ea83f82397f901ab850546176a9a38790af61b", size = 131022, upload-time = "2026-11-09T09:12:32.679Z" },
 ]
 
-[package.optional-dependencies]
-plot = [
-    { name = "matplotlib" },
-    { name = "py4j" },
-    { name = "tornado" },
-]
-
 [[package]]
 name = "gitdb"
 version = "4.0.12"
@@ -711,18 +704,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ibex-non-ca-helpers"
-version = "0.1.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2b/2a/9a02279b063790e4e66f7759812715249358aceb10aa34e2f2ede71cf609/ibex_non_ca_helpers-0.1.1.tar.gz", hash = "sha256:fd8eef91268ed8c4fa8a03fdc66e04b2b15ad2ddc8e1c3e732b362145e8caa8a", size = 9533, upload-time = "2026-10-27T09:45:09.243Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/56/01/d9270ee33f66ab0791186f12d614b72526e02154d81e780f181062041a35/ibex_non_ca_helpers-0.1.1-py3-none-any.whl", hash = "sha256:c7c0a51956c38b1d37deea9fca66f7e250ac7244f5d8f5791dd7eb9dc4a1b6a9", size = 4988, upload-time = "2026-10-27T09:45:08.103Z" },
-]
-
-[[package]]
 name = "ibex-jupyter"
 version = "0.1.0"
 source = { editable = "." }
@@ -730,7 +711,7 @@ dependencies = [
     { name = "cachannel" },
     { name = "epicscorelibs", version = "7.0.7.99.1.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
     { name = "epicscorelibs", version = "7.0.7.99.1.2", source = { url = "https://github.com/ISISComputingGroup/epicscorelibs/releases/download/epicscorelibs-7.0.7.99.1.2-isis/epicscorelibs-7.0.7.99.1.2-cp313-cp313-win_amd64.whl" }, marker = "sys_platform == 'win32'" },
-    { name = "genie-python", extra = ["plot"] },
+    { name = "genie-python" },
     { name = "gitpython" },
     { name = "ibex-bluesky-core" },
     { name = "ipykernel" },
@@ -746,7 +727,7 @@ requires-dist = [
     { name = "cachannel", git = "https://github.com/ISISComputingGroup/CaChannel.git" },
     { name = "epicscorelibs", marker = "sys_platform != 'win32'" },
     { name = "epicscorelibs", marker = "sys_platform == 'win32'", url = "https://github.com/ISISComputingGroup/epicscorelibs/releases/download/epicscorelibs-7.0.7.99.1.2-isis/epicscorelibs-7.0.7.99.1.2-cp313-cp313-win_amd64.whl" },
-    { name = "genie-python", extras = ["plot"] },
+    { name = "genie-python" },
     { name = "gitpython" },
     { name = "ibex-bluesky-core" },
     { name = "ipykernel" },
@@ -755,6 +736,18 @@ requires-dist = [
     { name = "jinja2" },
     { name = "jupyterlab", specifier = ">=4.2" },
     { name = "py4j" },
+]
+
+[[package]]
+name = "ibex-non-ca-helpers"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2b/2a/9a02279b063790e4e66f7759812715249358aceb10aa34e2f2ede71cf609/ibex_non_ca_helpers-0.1.1.tar.gz", hash = "sha256:fd8eef91268ed8c4fa8a03fdc66e04b2b15ad2ddc8e1c3e732b362145e8caa8a", size = 9533, upload-time = "2026-10-27T09:45:09.243Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/01/d9270ee33f66ab0791186f12d614b72526e02154d81e780f181062041a35/ibex_non_ca_helpers-0.1.1-py3-none-any.whl", hash = "sha256:c7c0a51956c38b1d37deea9fca66f7e250ac7244f5d8f5791dd7eb9dc4a1b6a9", size = 4988, upload-time = "2026-10-27T09:45:08.103Z" },
 ]
 
 [[package]]
